@@ -18,6 +18,7 @@ from redis_sre_agent.api.support_package import router as support_package_router
 from redis_sre_agent.api.tasks import router as tasks_api_router
 from redis_sre_agent.api.threads import router as threads_router
 from redis_sre_agent.api.websockets import router as websockets_router
+from redis_sre_agent.api.agent_loop import router as agent_loop_router
 from redis_sre_agent.core.config import settings
 from redis_sre_agent.core.redis import initialize_redis
 from redis_sre_agent.observability.tracing import setup_tracing as setup_base_tracing
@@ -169,6 +170,7 @@ app.include_router(knowledge_router, tags=["Knowledge"])
 # Mount the Threads/Tasks APIs under /api/v1
 app.include_router(threads_router, prefix="/api/v1", tags=["Threads"])
 app.include_router(tasks_api_router, prefix="/api/v1", tags=["Tasks"])
+app.include_router(agent_loop_router, prefix="/api/v1", tags=["AgentLoop"])
 
 app.include_router(schedules_router, tags=["Schedules"])
 app.include_router(websockets_router, prefix="/api/v1", tags=["WebSockets"])
